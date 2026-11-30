@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "ContextBridge AI",
+  "version": "1.0.0",
+  "description": "Switch your AI, not your context. Capture and inject optimized project context across ChatGPT and Claude.",
+  "permissions": ["activeTab", "scripting"],
+  "host_permissions": ["http://127.0.0.1:8000/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "ContextBridge AI"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*",
+        "https://claude.ai/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
